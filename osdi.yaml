@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://osdi.xaclabs.dev/schemas/osdi-config.schema.json
+# OSDI organization configuration for xaclabs
+# Docs: https://github.com/xaclabs/osdi/blob/main/docs/architecture.md
+
+organization:
+  github_org: xaclabs
+  display_name: XaC Labs
+  description: Developer Tools, Platforms and Infrastructure for AI Era.
+  website: https://xaclabs.dev
+  osdi_endpoint: https://open.xaclabs.dev
+  discussion_repo: .osdi
+
+  # Progressive adoption safety switches (conservative defaults).
+  manage_org_members: false
+  prune_unmanaged_labels: false
+
+  repo_defaults:
+    label_sets:
+      - standard
+    has_issues: true
+    has_discussions: false
+    has_wiki: false
+    has_projects: false
+    allow_squash_merge: true
+    allow_merge_commit: false
+    allow_rebase_merge: true
+    delete_branch_on_merge: true

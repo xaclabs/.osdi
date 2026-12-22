@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://osdi.xaclabs.dev/schemas/osdi-config.schema.json
+# Registered organization members.
+# github_login, identities and org_role are normalized by the compiler.
+
+members:
+  yufeiminds:
+    name: Yufei Li
+    github: yufeiminds
+    org_role: owner # owner | member | emeritus
+    bio: Founder & Maintainer at XaC Labs
+
+    # Bind other community platforms through the extensible identities map:
+    # identities:
+    #   discord: "987654321098765432"
+    #   slack: "U01234567"

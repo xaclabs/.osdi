@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://osdi.xaclabs.dev/schemas/osdi-config.schema.json
+# Organization structure and optional GitHub Team mapping.
+
+groups:
+  core:
+    kind: team # committee | sig | wg | team
+    description: Core maintainers for XaC Labs
+    leads:
+      - yufeiminds
+    members: []
+    github_team:
+      slug: xaclabs-core
+      privacy: closed # closed | secret

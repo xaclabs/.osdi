@@ -1,0 +1,47 @@
+name: OSDI Plan
+
+on:
+  pull_request:
+    paths:
+      - "**/*.yaml"
+      - "**/*.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate YAML (fork PRs only, no secrets)
+    if: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate OSDI configuration
+        uses: xaclabs/osdi/actions/osdi-plan@v1
+        with:
+          version: latest
+          run_plan: "false"
+          # Building from source instead? Set version: source and add:
+          # - uses: actions/setup-go@v5
+          #   with:
+          #     go-version: "1.26"
+
+  plan:
+    name: Plan (trusted same-repository PRs)
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plan OSDI changes and update sticky PR comment
+        uses: xaclabs/osdi/actions/osdi-plan@v1
+        with:
+          version: latest
+          run_plan: "true"
+          post_comment: "true"
+          # Never pass the repository-scoped github.token as plan_token: the
+          # built-in token lacks org team scopes. Use an org read token secret.
+          plan_token: ${{ secrets.OSDI_PLAN_TOKEN }}
+          comment_token: ${{ github.token }}

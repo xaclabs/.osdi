@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://osdi.xaclabs.dev/schemas/osdi-config.schema.json
+# External read-only collection sources (Discord / Slack).
+# Uncomment and replace IDs to enable ingestion:
+#
+# sources:
+#   - provider: discord
+#     name: help-and-feedback
+#     space_id: "123456789012345678" # Discord Guild ID
+#     channel_id: "234567890123456789"
+#     kind: forum # forum | channel
+#     group: core

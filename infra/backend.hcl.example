@@ -1,7 +1,7 @@
 # Copy to backend.hcl (gitignored) and fill in your Cloudflare Account ID.
 # Pass R2 S3 credentials via environment variables (AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY).
-bucket                      = "osdi-tfstate"
-key                         = "xaclabs/terraform.tfstate"
+bucket                      = "xaclabs-state"
+key                         = "osdi/xaclabs/terraform.tfstate"
 region                      = "auto"
 endpoints                   = { s3 = "https://your-cloudflare-account-id.r2.cloudflarestorage.com" }
 skip_credentials_validation = true

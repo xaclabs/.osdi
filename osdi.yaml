@@ -7,7 +7,7 @@ organization:
   display_name: XaC Labs
   description: Developer Tools, Platforms and Infrastructure for AI Era.
   website: https://xaclabs.dev
-  osdi_endpoint: https://open.xaclabs.dev
+  osdi_endpoint: https://foss.xaclabs.dev
   discussion_repo: .osdi
 
   # Progressive adoption safety switches (conservative defaults).

@@ -11,7 +11,7 @@ module "osdi" {
 
   cloudflare_account_id = var.cloudflare_account_id
   zone_id               = var.zone_id
-  domain                = "open.xaclabs.dev"
+  domain                = "foss.xaclabs.dev"
   site_name             = "XaC Labs"
   orgs                  = ["xaclabs"]
 }

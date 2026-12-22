@@ -1,6 +1,10 @@
+[settings]
+use_versions_host = false
+
 [tools]
 "github:xaclabs/osdi" = "0.1.0"
 terraform = "1.17.3"
+node = "24"
 "npm:wrangler" = "latest"
 
 [tasks.validate]

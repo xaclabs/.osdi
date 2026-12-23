@@ -7,7 +7,7 @@ variable "zone_id" {
 }
 
 module "osdi" {
-  source = "https://github.com/xaclabs/osdi/releases/download/v0.1.0/osdi-cloudflare-v0.1.0.zip"
+  source = "https://github.com/xaclabs/osdi/releases/download/v0.1.1/osdi-cloudflare-v0.1.1.zip"
 
   cloudflare_account_id = var.cloudflare_account_id
   zone_id               = var.zone_id
@@ -20,8 +20,12 @@ output "public_url" {
   value = module.osdi.public_url
 }
 
-output "d1_wrangler_config" {
-  value = module.osdi.d1_wrangler_config
+output "d1_database_id" {
+  value = module.osdi.d1_database_id
+}
+
+output "migrations_dir" {
+  value = module.osdi.migrations_dir
 }
 
 output "admin_token" {

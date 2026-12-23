@@ -6,5 +6,4 @@ backend.hcl
 .terraform/
 
 # Local runtime / tooling artifacts
-.d1.wrangler.toml
 .mise.local.toml

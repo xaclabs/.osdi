@@ -16,25 +16,26 @@ Governance configuration and Cloudflare deployment stack for **XaC Labs** powere
 | `labels.yaml` | Shared repository label sets |
 | `sources.yaml` | Optional read-only community channels (Discord / Slack) |
 | `repos/*.yaml` | Managed public repositories |
-| `infra/` | Cloudflare Terraform deployment pinned to `osdi-cloudflare-v0.1.0.zip` |
+| `infra/` | Cloudflare Terraform deployment pinned to `osdi-cloudflare-v0.1.1.zip` |
 
 ## Day-1 Deployment (on a trusted machine)
 
 ```bash
-# 1. Install pinned osdi, terraform, and wrangler
-mise install
+# 1. Install pinned osdi, terraform, node, and Cloudflare CLI (cf)
+mise trust && mise install
 
-# 2. Prepare gitignored infra/terraform.tfvars and infra/backend.hcl from *.example
+# 2. Prepare R2 bucket and gitignored infra/terraform.tfvars + infra/backend.hcl
+#    (Optional: cf auth login && cf accounts list && cf zones list)
+cf r2 buckets create --name xaclabs-state
 cp infra/terraform.tfvars.example infra/terraform.tfvars
 cp infra/backend.hcl.example infra/backend.hcl
 
-# 3. Export temporary Cloudflare & R2 S3 credentials (or inject via 1Password / secret-tool)
+# 3. Export temporary Cloudflare & R2 S3 credentials and deploy
 terraform -chdir=infra init -backend-config=backend.hcl
 terraform -chdir=infra apply
 
-# 4. Apply D1 schema migrations explicitly
-terraform -chdir=infra output -raw d1_wrangler_config > infra/.d1.wrangler.toml
-wrangler d1 migrations apply osdi --remote -c infra/.d1.wrangler.toml
+# 4. Apply D1 schema migrations explicitly via cf (zero temp config files)
+mise run migrate
 
 # 5. Connect read-only GitHub App (and optional Discord bot) locally
 export OSDI_ADMIN_TOKEN="$(terraform -chdir=infra output -raw admin_token)"

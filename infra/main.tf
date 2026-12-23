@@ -7,7 +7,7 @@ variable "cloudflare_account_id" {
 }
 
 module "osdi" {
-  source = "https://github.com/xaclabs/osdi/releases/download/v0.2.0/osdi-cloudflare-v0.2.0.zip"
+  source = "https://github.com/xaclabs/osdi/releases/download/v0.2.1/osdi-cloudflare-v0.2.1.zip"
 
   zone_id               = var.zone_id
   cloudflare_account_id = var.cloudflare_account_id

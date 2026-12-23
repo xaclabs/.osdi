@@ -4,13 +4,13 @@ node = "24"
 "npm:cf" = "latest"
 
 [tools."http:osdi"]
-version = "0.2.0"
+version = "0.2.1"
 [tools."http:osdi".platforms]
-linux-x64   = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.0/osdi_0.2.0_linux_amd64.tar.gz" }
-linux-arm64 = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.0/osdi_0.2.0_linux_arm64.tar.gz" }
-macos-x64   = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.0/osdi_0.2.0_darwin_amd64.tar.gz" }
-macos-arm64 = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.0/osdi_0.2.0_darwin_arm64.tar.gz" }
-windows-x64 = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.0/osdi_0.2.0_windows_amd64.zip" }
+linux-x64   = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.1/osdi_0.2.1_linux_amd64.tar.gz" }
+linux-arm64 = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.1/osdi_0.2.1_linux_arm64.tar.gz" }
+macos-x64   = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.1/osdi_0.2.1_darwin_amd64.tar.gz" }
+macos-arm64 = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.1/osdi_0.2.1_darwin_arm64.tar.gz" }
+windows-x64 = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.1/osdi_0.2.1_windows_amd64.zip" }
 
 [tasks.validate]
 description = "Validate OSDI YAML configuration"

@@ -16,14 +16,14 @@ Governance configuration and Cloudflare deployment stack for **XaC Labs** powere
 | `labels.yaml` | Shared repository label sets |
 | `sources.yaml` | Optional read-only community channels (Discord / Slack) |
 | `repos/*.yaml` | Managed public repositories |
-| `infra/` | Zero-secret Cloudflare Terraform stack pinned to `osdi-cloudflare-v0.2.1.zip` (default local state) |
+| `infra/` | Zero-secret Cloudflare Terraform stack pinned to `osdi-cloudflare-v0.2.2.zip` (default local state) |
 
 ## Day-1 Deployment (on a trusted machine)
 
 Make sure `xaclabs/.osdi` is **Public** on GitHub (OSDI ignores private repo webhooks), then run:
 
 ```bash
-# 1. Install pinned toolchain (osdi v0.2.1, terraform, node, cf)
+# 1. Install pinned toolchain (osdi v0.2.2, terraform, node, cf)
 mise trust && mise install
 
 # 2. Run the interactive setup wizard (choose Self-hosted · Cloudflare)

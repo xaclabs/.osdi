@@ -2,7 +2,7 @@
 
 Governance configuration and Cloudflare deployment stack for **XaC Labs** powered by [OSDI](https://osdi.xaclabs.dev).
 
-- **Platform**: [foss.xaclabs.dev](https://foss.xaclabs.dev)
+- **Platform**: [contrib.xaclabs.dev](https://contrib.xaclabs.dev)
 - **Website**: [xaclabs.dev](https://xaclabs.dev)
 - **OSDI Docs**: [osdi.xaclabs.dev](https://osdi.xaclabs.dev)
 
@@ -38,7 +38,7 @@ wrangler d1 migrations apply osdi --remote -c infra/.d1.wrangler.toml
 
 # 5. Connect read-only GitHub App (and optional Discord bot) locally
 export OSDI_ADMIN_TOKEN="$(terraform -chdir=infra output -raw admin_token)"
-osdi setup --endpoint https://foss.xaclabs.dev
+osdi setup --endpoint https://contrib.xaclabs.dev
 ```
 
 ## Governance Workflow

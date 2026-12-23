@@ -16,6 +16,10 @@ module "osdi" {
   orgs                  = ["xaclabs"]
 }
 
+output "cloudflare_account_id" {
+  value = module.osdi.cloudflare_account_id
+}
+
 output "public_url" {
   value = module.osdi.public_url
 }

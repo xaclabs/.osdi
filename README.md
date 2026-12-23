@@ -24,20 +24,32 @@ Governance configuration and Cloudflare deployment stack for **XaC Labs** powere
 # 1. Install pinned osdi, terraform, node, and Cloudflare CLI (cf)
 mise trust && mise install
 
-# 2. Prepare R2 bucket and gitignored infra/terraform.tfvars + infra/backend.hcl
-#    (Optional: cf auth login && cf accounts list && cf zones list)
-cf r2 buckets create --name xaclabs-state
+# 2. In the Cloudflare Dashboard (no `cf auth login` required):
+#    - Create the private `xaclabs-state` R2 bucket and a bucket-scoped R2 S3 API token
+#    - Copy your Account ID and Zone ID
+#    Then create the gitignored local config files:
 cp infra/terraform.tfvars.example infra/terraform.tfvars
 cp infra/backend.hcl.example infra/backend.hcl
 
-# 3. Export temporary Cloudflare & R2 S3 credentials and deploy
+# 3. Export the single disposable 3-permission Cloudflare API token plus R2 S3 credentials:
+#    - Account | D1: Edit
+#    - Account | Workers Scripts: Edit
+#    - Zone (xaclabs.dev) | Workers Routes: Edit
+export CLOUDFLARE_API_TOKEN="<disposable-3-permission-token>"
+export AWS_ACCESS_KEY_ID="<r2-s3-access-key-id>"
+export AWS_SECRET_ACCESS_KEY="<r2-s3-secret-access-key>"
+
+# 4. Deploy infrastructure
 terraform -chdir=infra init -backend-config=backend.hcl
 terraform -chdir=infra apply
 
-# 4. Apply D1 schema migrations explicitly via cf (zero temp config files)
+# 5. Apply D1 schema migrations explicitly via cf
+#    mise run migrate reuses CLOUDFLARE_API_TOKEN and automatically injects
+#    CLOUDFLARE_ACCOUNT_ID from Terraform output (overrides any existing `cf`
+#    login profile safely).
 mise run migrate
 
-# 5. Connect read-only GitHub App (and optional Discord bot) locally
+# 6. Connect read-only GitHub App (and optional Discord bot) locally
 export OSDI_ADMIN_TOKEN="$(terraform -chdir=infra output -raw admin_token)"
 osdi setup --endpoint https://contrib.xaclabs.dev
 ```

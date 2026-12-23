@@ -4,13 +4,13 @@ node = "24"
 "npm:cf" = "latest"
 
 [tools."http:osdi"]
-version = "0.1.1"
+version = "0.2.0"
 [tools."http:osdi".platforms]
-linux-x64   = { url = "https://github.com/xaclabs/osdi/releases/download/v0.1.1/osdi_0.1.1_linux_amd64.tar.gz" }
-linux-arm64 = { url = "https://github.com/xaclabs/osdi/releases/download/v0.1.1/osdi_0.1.1_linux_arm64.tar.gz" }
-macos-x64   = { url = "https://github.com/xaclabs/osdi/releases/download/v0.1.1/osdi_0.1.1_darwin_amd64.tar.gz" }
-macos-arm64 = { url = "https://github.com/xaclabs/osdi/releases/download/v0.1.1/osdi_0.1.1_darwin_arm64.tar.gz" }
-windows-x64 = { url = "https://github.com/xaclabs/osdi/releases/download/v0.1.1/osdi_0.1.1_windows_amd64.zip" }
+linux-x64   = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.0/osdi_0.2.0_linux_amd64.tar.gz" }
+linux-arm64 = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.0/osdi_0.2.0_linux_arm64.tar.gz" }
+macos-x64   = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.0/osdi_0.2.0_darwin_amd64.tar.gz" }
+macos-arm64 = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.0/osdi_0.2.0_darwin_arm64.tar.gz" }
+windows-x64 = { url = "https://github.com/xaclabs/osdi/releases/download/v0.2.0/osdi_0.2.0_windows_amd64.zip" }
 
 [tasks.validate]
 description = "Validate OSDI YAML configuration"
@@ -21,12 +21,13 @@ description = "Plan Terraform infrastructure changes in infra/"
 run = "terraform -chdir=infra plan"
 
 [tasks.apply]
-description = "Apply Terraform in infra/ (creates D1, deploys Worker + SPA, attaches domain and cron)"
-run = "terraform -chdir=infra apply"
+description = "Initialize/upgrade and apply Terraform in infra/ (zero secrets in tfstate)"
+run = "terraform -chdir=infra init -upgrade && terraform -chdir=infra apply"
 
 [tasks.migrate]
 description = "Apply D1 SQL migrations explicitly via Cloudflare CLI (cf)"
 run = 'CLOUDFLARE_ACCOUNT_ID="$(terraform -chdir=infra output -raw cloudflare_account_id)" cf d1 migrations apply "$(terraform -chdir=infra output -raw d1_database_id)" --dir "$(terraform -chdir=infra output -raw migrations_dir)"'
 
-# Backend note: S3-compatible remote state (pass -backend-config=backend.hcl, see infra/versions.tf).
-# Deployment is owned by official Terraform + Cloudflare CLI (cf), never by osdi/dx.
+[tasks.setup]
+description = "Run the interactive OSDI setup wizard"
+run = "osdi setup"

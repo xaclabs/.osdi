@@ -16,48 +16,35 @@ Governance configuration and Cloudflare deployment stack for **XaC Labs** powere
 | `labels.yaml` | Shared repository label sets |
 | `sources.yaml` | Optional read-only community channels (Discord / Slack) |
 | `repos/*.yaml` | Managed public repositories |
-| `infra/` | Cloudflare Terraform deployment pinned to `osdi-cloudflare-v0.1.1.zip` |
+| `infra/` | Zero-secret Cloudflare Terraform stack pinned to `osdi-cloudflare-v0.2.0.zip` (default local state) |
 
 ## Day-1 Deployment (on a trusted machine)
 
+Make sure `xaclabs/.osdi` is **Public** on GitHub (OSDI ignores private repo webhooks), then run:
+
 ```bash
-# 1. Install pinned osdi, terraform, node, and Cloudflare CLI (cf)
+# 1. Install pinned toolchain (osdi v0.2.0, terraform, node, cf)
 mise trust && mise install
 
-# 2. In the Cloudflare Dashboard (no `cf auth login` required):
-#    - Create the private `xaclabs-state` R2 bucket and a bucket-scoped R2 S3 API token
-#    - Copy your Account ID and Zone ID
-#    Then create the gitignored local config files:
-cp infra/terraform.tfvars.example infra/terraform.tfvars
-cp infra/backend.hcl.example infra/backend.hcl
-
-# 3. Export the single disposable 3-permission Cloudflare API token plus R2 S3 credentials:
-#    - Account | D1: Edit
-#    - Account | Workers Scripts: Edit
-#    - Zone (xaclabs.dev) | Workers Routes: Edit
-export CLOUDFLARE_API_TOKEN="<disposable-3-permission-token>"
-export AWS_ACCESS_KEY_ID="<r2-s3-access-key-id>"
-export AWS_SECRET_ACCESS_KEY="<r2-s3-secret-access-key>"
-
-# 4. Deploy infrastructure
-terraform -chdir=infra init -backend-config=backend.hcl
-terraform -chdir=infra apply
-
-# 5. Apply D1 schema migrations explicitly via cf
-#    mise run migrate reuses CLOUDFLARE_API_TOKEN and automatically injects
-#    CLOUDFLARE_ACCOUNT_ID from Terraform output (overrides any existing `cf`
-#    login profile safely).
-mise run migrate
-
-# 6. Connect read-only GitHub App (and optional Discord bot) locally
-export OSDI_ADMIN_TOKEN="$(terraform -chdir=infra output -raw admin_token)"
-osdi setup --endpoint https://contrib.xaclabs.dev
+# 2. Run the interactive setup wizard (choose Self-hosted · Cloudflare)
+osdi setup
 ```
 
-## Governance Workflow
+`osdi setup` visibly reports every check and walks you step-by-step through:
+1. Verifying `mise`, `terraform`, and `cf`;
+2. Collecting gitignored `zone_id` + `cloudflare_account_id` (`infra/terraform.tfvars`) and a disposable 3-permission `CLOUDFLARE_API_TOKEN` (validated live in memory, never written to disk);
+3. Applying Terraform (`keep_bindings = ["secret_text"]`, zero secrets in `tfstate`);
+4. Running explicit D1 SQL migrations via `cf`;
+5. Creating the read-only GitHub App + Ed25519 signing key (+ optional Discord bot) and pushing them atomically to Cloudflare Worker Secrets (zero secrets in D1);
+6. Verifying `https://contrib.xaclabs.dev/api/v1/health` and printing the GitHub App installation link.
+
+## Governance & Day-2 Operations
 
 ```bash
 mise run validate   # validate YAML syntax and cross-file references
 osdi plan           # read-only diff against live GitHub
 osdi apply          # human-confirmed local apply to GitHub
+mise run apply      # upgrade/re-apply Terraform infrastructure
+mise run migrate    # explicitly apply D1 SQL migrations
+mise run setup      # re-run interactive wizard or maintenance menu
 ```

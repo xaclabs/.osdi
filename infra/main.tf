@@ -1,16 +1,16 @@
-variable "cloudflare_account_id" {
-  type = string
-}
-
 variable "zone_id" {
   type = string
 }
 
-module "osdi" {
-  source = "https://github.com/xaclabs/osdi/releases/download/v0.1.1/osdi-cloudflare-v0.1.1.zip"
+variable "cloudflare_account_id" {
+  type = string
+}
 
-  cloudflare_account_id = var.cloudflare_account_id
+module "osdi" {
+  source = "https://github.com/xaclabs/osdi/releases/download/v0.2.0/osdi-cloudflare-v0.2.0.zip"
+
   zone_id               = var.zone_id
+  cloudflare_account_id = var.cloudflare_account_id
   domain                = "contrib.xaclabs.dev"
   site_name             = "XaC Labs"
   orgs                  = ["xaclabs"]
@@ -18,6 +18,10 @@ module "osdi" {
 
 output "cloudflare_account_id" {
   value = module.osdi.cloudflare_account_id
+}
+
+output "worker_name" {
+  value = module.osdi.worker_name
 }
 
 output "public_url" {
@@ -30,9 +34,4 @@ output "d1_database_id" {
 
 output "migrations_dir" {
   value = module.osdi.migrations_dir
-}
-
-output "admin_token" {
-  value     = module.osdi.admin_token
-  sensitive = true
 }

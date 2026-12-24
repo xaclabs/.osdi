@@ -7,13 +7,13 @@ variable "cloudflare_account_id" {
 }
 
 module "osdi" {
-  source = "https://github.com/xaclabs/osdi/releases/download/v0.2.3/osdi-cloudflare-v0.2.3.zip"
+  source = "https://github.com/xaclabs/osdi/releases/download/v0.2.4/osdi-cloudflare-v0.2.4.zip"
 
   zone_id               = var.zone_id
   cloudflare_account_id = var.cloudflare_account_id
   domain                = "contrib.xaclabs.dev"
   site_name             = "XaC Labs"
-  orgs                  = ["xaclabs"]
+  orgs                  = ["xaclabs", "agore-dev"]
 }
 
 output "cloudflare_account_id" {

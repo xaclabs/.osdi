@@ -1,4 +1,0 @@
-# Copy to terraform.tfvars (gitignored) and replace with your Cloudflare values.
-# Order matches the Cloudflare Dashboard domain Overview -> API panel.
-zone_id               = "your-cloudflare-zone-id"
-cloudflare_account_id = "your-cloudflare-account-id"

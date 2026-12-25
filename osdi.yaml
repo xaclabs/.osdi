@@ -1,13 +1,13 @@
-# yaml-language-server: $schema=https://osdi.xaclabs.dev/schemas/osdi-config.schema.json
+# yaml-language-server: $schema=https://osdi.cloud/schemas/osdi-config.schema.json
 # OSDI organization configuration for xaclabs
-# Docs: https://github.com/xaclabs/osdi/blob/main/docs/architecture.md
+# Docs: https://osdi.cloud
 
 organization:
   github_org: xaclabs
   display_name: XaC Labs
   description: Developer Tools, Platforms and Infrastructure for AI Era.
   website: https://xaclabs.dev
-  osdi_endpoint: https://contrib.xaclabs.dev
+  osdi_endpoint: https://osdi.xaclabs.dev
   discussion_repo: .osdi
 
   # Progressive adoption safety switches (conservative defaults).

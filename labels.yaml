@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://osdi.xaclabs.dev/schemas/osdi-config.schema.json
+# yaml-language-server: $schema=https://osdi.cloud/schemas/osdi-config.schema.json
 # Reusable label sets applied through repo_defaults.label_sets.
 
 label_sets:
